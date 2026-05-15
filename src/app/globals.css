@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  
+  --color-luna-navy: var(--luna-navy);
+  --color-luna-purple: #7C5CFF;
+  --color-luna-lavender: #BFA6FF;
+  --color-luna-pink: #FF84C1;
+  
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-tertiary: var(--text-tertiary);
+  --color-text-muted: var(--text-muted);
+  
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+  --radius-3xl: 2rem;
+  
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-spin-slow: spin 20s linear infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+:root {
+  --background: #080B16;
+  --foreground: #FFFFFF;
+  --luna-navy: #080B16;
+  --card-bg: #0A0C14;
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --input-bg: rgba(255, 255, 255, 0.05);
+  
+  /* Semantic Text Colors for Accessibility */
+  --text-primary: #FFFFFF;
+  --text-secondary: rgba(255, 255, 255, 0.7);
+  --text-tertiary: rgba(255, 255, 255, 0.5);
+  --text-muted: rgba(255, 255, 255, 0.35);
+}
+
+[data-theme='light'] {
+  --background: #F8F9FF;
+  --foreground: #080B16;
+  --luna-navy: #F8F9FF;
+  --card-bg: #FFFFFF;
+  --glass-bg: rgba(255, 255, 255, 0.8);
+  --glass-border: rgba(0, 0, 0, 0.05);
+  --input-bg: rgba(0, 0, 0, 0.03);
+  
+  /* Semantic Text Colors for Accessibility (higher opacities for light mode) */
+  --text-primary: #080B16;
+  --text-secondary: rgba(8, 11, 22, 0.8);
+  --text-tertiary: rgba(8, 11, 22, 0.65);
+  --text-muted: rgba(8, 11, 22, 0.5);
+}
+
+html {
+  overflow-y: scroll;
+}
+
+html.lenis {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+  transition: background 0.4s ease, color 0.3s ease;
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer utilities {
+  .glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+  }
+  
+  .glass-dark {
+    @apply bg-black/20 backdrop-blur-2xl border border-white/5;
+  }
+  
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-luna-purple via-luna-lavender to-luna-pink;
+  }
+  
+  .glow-purple {
+    box-shadow: 0 0 50px -10px rgba(124, 92, 255, 0.3);
+  }
+  
+  .glow-pink {
+    box-shadow: 0 0 50px -10px rgba(255, 132, 193, 0.3);
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #252A41;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #7C5CFF;
+}
+
+/* Ensure specific glass and glow effects adapt to theme */
+[data-theme='light'] .bg-luna-purple\/10,
+[data-theme='light'] .bg-luna-purple\/20 {
+  background-color: rgba(124, 92, 255, 0.08);
+}
